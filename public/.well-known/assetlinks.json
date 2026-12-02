@@ -1,0 +1,17 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.handyhive.logicdaily",
+      "sha256_cert_fingerprints": [
+        "43:C2:A1:56:4F:4A:E3:0F:B8:B2:36:54:6C:6D:36:B8:55:AC:D4:E1:C2:0B:C7:C6:42:9F:C2:57:7A:E5:FD:8F",
+        "B7:1B:36:E2:68:1D:6E:4A:BA:00:9B:4D:09:90:D9:A8:44:83:0A:EF:21:CC:5E:DD:21:16:8C:5C:73:C5:17:49",
+        "22:05:4B:A4:21:69:57:52:E2:E6:A3:F3:02:4B:CE:96:86:CC:5C:8E:21:4F:5C:43:7B:20:08:CE:D1:42:24:DA",
+        "90:C8:84:E2:14:E7:16:3C:85:E7:92:19:BB:B4:E5:A3:59:6D:1E:5C:14:2D:6D:C1:EF:9A:09:1D:C5:C5:A8:0E"
+      ]
+    }
+  }
+]
