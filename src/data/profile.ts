@@ -151,4 +151,9 @@ export const faq = [
     answer:
       'Yes. He handles store submissions, TestFlight builds, signing, crash reporting and Shorebird updates, not only the code.',
   },
+  {
+    question: 'Does Imran use AI coding tools?',
+    answer:
+      'Yes. He uses Claude Code and Cursor to write the routine parts of the code, and checks what they write before it ships. That leaves more time for requirements and architecture.',
+  },
 ];

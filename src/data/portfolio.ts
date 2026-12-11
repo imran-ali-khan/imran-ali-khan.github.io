@@ -236,6 +236,7 @@ export const skills = [
   ['Databases', 'PostgreSQL, MySQL, Firestore, offline storage'],
   ['Web', 'Laravel Livewire dashboards and portals, Flutter Web'],
   ['Integrations', 'Firebase, Google Maps, payment gateways, RevenueCat, Stripe, AppsFlyer, Mixpanel'],
+  ['AI tools', 'Claude Code and Cursor for AI-assisted development, prompt engineering'],
   ['Release', 'Google Play, App Store, TestFlight, Shorebird, Git'],
 ];
 

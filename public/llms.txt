@@ -9,6 +9,7 @@
 - Mobile: Flutter, Dart, Riverpod, BLoC, Provider, Firebase
 - Backend: Laravel, FastAPI, REST APIs, PostgreSQL, MySQL
 - Web: Laravel Livewire admin panels and vendor portals
+- AI tools: Claude Code and Cursor for AI-assisted development
 - Releases: Google Play, App Store, TestFlight, Shorebird
 - Languages in apps: English and Arabic, including right-to-left layouts
 - Education: BS (Hons.) Software Engineering, The University of Haripur
