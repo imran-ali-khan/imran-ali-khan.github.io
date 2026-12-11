@@ -1,29 +1,282 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import Hero from '@/components/Hero.astro';
-import Experience from '@/components/Experience.astro';
-import Projects from '@/components/Projects.astro';
-import Skills from '@/components/Skills.astro';
-import Approach from '@/components/Approach.astro';
-import Achievements from '@/components/Achievements.astro';
-import About from '@/components/About.astro';
-import Faq from '@/components/Faq.astro';
-import Contact from '@/components/Contact.astro';
-import { profile } from '@/data/profile';
+import Seo from '@/components/Seo.astro';
+import Strip from '@/components/Strip.astro';
+import { profile, faq } from '@/data/profile';
+import { about, apps, facts, featured, flow, how, jobs, moreProjects, ownApps, services, skills, stripBottom, stripTop } from '@/data/portfolio';
+import '@/styles/home.css';
 
-const title = `${profile.name} | Senior Flutter Developer in Lahore`;
+const base = import.meta.env.BASE_URL;
+const src = (p: string) => (p.startsWith('http') ? p : `${base}${p}`);
+
+const title = `${profile.name} | Flutter & Full Stack Developer in Lahore`;
 const description =
-  'Senior Flutter developer in Lahore, Pakistan. 4.5+ years building Android and iOS apps. Remote worldwide, onsite in Pakistan, UAE, and Saudi Arabia.';
+  'Flutter and full stack developer in Lahore, Pakistan. 4.5+ years building iOS and Android apps with Laravel and FastAPI backends. Remote worldwide.';
+
+const headline = 'I build mobile apps, and the systems behind them.'.split(' ');
 ---
 
-<BaseLayout title={title} description={description} isHome>
-  <Hero />
-  <Experience />
-  <Achievements />
-  <Projects />
-  <Skills />
-  <Approach />
-  <About />
-  <Faq />
-  <Contact />
-</BaseLayout>
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      try {
+        if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+      } catch (e) {}
+    </script>
+    <Seo title={title} description={description} isHome />
+    <link rel="preload" href={`${base}fonts/inter-latin.woff2`} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div id="progress" aria-hidden="true"></div>
+
+    <header>
+      <div class="wrap">
+        <a class="name" href={base}>{profile.name}</a>
+        <nav aria-label="Main">
+          <a href="#fullstack">Full stack</a>
+          <a href="#work">Work</a>
+          <a href="#apps">All apps</a>
+          <a href="#experience">Experience</a>
+          <a href="#questions">FAQ</a>
+          <button type="button" id="theme" aria-label="Switch between dark and light theme">
+            <span class="sun" aria-hidden="true">☀</span><span class="moon" aria-hidden="true">☾</span>
+          </button>
+          <a class="btn small" href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap">
+          <h1 id="hero-title">
+            <span class="kicker">Flutter &amp; full stack developer in Lahore, Pakistan</span>
+            {headline.map((word, i) => (
+              <>
+                <span class="w"><i style={`--n:${i}`}>{word}</i></span>{' '}
+              </>
+            ))}
+          </h1>
+          <p class="lead">
+            I’m {profile.name}. For {profile.yearsExperience} I have built Flutter apps for iOS and Android: shopping,
+            delivery, booking, real estate CRM and money apps. On some of them I also built the backend.
+          </p>
+          <div class="actions">
+            <a class="btn" href="#work">See the apps</a>
+            <a href={profile.links.whatsapp}>WhatsApp me</a>
+            <a href={`${base}${profile.resumeFile}`}>Résumé (PDF)</a>
+          </div>
+        </div>
+        <Strip items={stripTop} />
+      </section>
+
+      <section class="facts" aria-label="In numbers">
+        <ul class="wrap">
+          {facts.map((f) => (
+            <li class="rv"><strong data-count={f.value}>{f.value}</strong><span>{f.label}</span></li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="wrap block" id="fullstack" aria-labelledby="fullstack-title">
+        <div class="title rv">
+          <h2 id="fullstack-title">Full stack: the app and what runs behind it</h2>
+          <p>A Flutter app needs somewhere to keep its data, a way to take payments and a panel to manage it. I build those parts too.</p>
+        </div>
+
+        <figure class="flow rv">
+          <figcaption><span><b>Atta</b>, a gifts marketplace I built</span><span>How one order travels</span></figcaption>
+          <div class="nodes" aria-hidden="true">
+            {flow.nodes.map((n, i) => (
+              <>
+                {i > 0 && <div class="wire" />}
+                <div class:list={['node', { on: i === 0 }]}><b>{n.name}</b><span>{n.tech}</span></div>
+              </>
+            ))}
+          </div>
+          <p class="say" id="say" aria-hidden="true"><span>{flow.steps[0]}</span></p>
+          <ol class="sr" id="steps">
+            {flow.steps.map((s) => <li>{s}</li>)}
+          </ol>
+        </figure>
+
+        <ul class="cards">
+          {services.map((s, i) => (
+            <li class="rv" style={`--d:${i * 90}ms`}><h3>{s.title}</h3><p>{s.text}</p></li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="wrap block" id="work" aria-labelledby="work-title">
+        <div class="title rv">
+          <h2 id="work-title">Selected Flutter apps</h2>
+          <p>Client and company apps you can install from the App Store or Google Play.</p>
+        </div>
+        {featured.map((p, i) => (
+          <article class="pile" style={`--i:${i}`}>
+            <div class="info">
+              <p class="kind">{p.kind}</p>
+              <h3>{p.name}</h3>
+              <p>{p.text}</p>
+              <p class="tech">{p.tech}</p>
+              <div class="links">
+                {p.links.map((l) => <a href={l.url}>{l.label}<span class="sr"> for {p.name}</span></a>)}
+              </div>
+            </div>
+            <div class="trio">
+              {p.shots.map((s, k) => (
+                <div class="ph"><img src={src(s)} alt={`${p.name} ${p.kind.toLowerCase()}, screen ${k + 1}`} width="520" height="1100" loading="lazy" referrerpolicy="no-referrer" /></div>
+              ))}
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <section class="wrap block" id="more" aria-labelledby="more-title">
+        <div class="title rv">
+          <h2 id="more-title">More projects</h2>
+          <p>Delivery, property search, safety, training and a move from Windows to Android.</p>
+        </div>
+        <ul class="cards three">
+          {moreProjects.map((m, i) => (
+            <li class="rv" style={`--d:${(i % 3) * 90}ms`}>
+              <p class="kind">{m.kind}</p>
+              <h3>{m.name}</h3>
+              <p>{m.text}</p>
+              {m.tech && <p class="tech">{m.tech}</p>}
+              {m.links.length > 0 && (
+                <div class="links">
+                  {m.links.map((l) => <a href={l.url}>{l.label}<span class="sr"> for {m.name}</span></a>)}
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <div class="block">
+        <Strip items={stripBottom} reverse lazy />
+      </div>
+
+      <section class="wrap block" id="apps" aria-labelledby="apps-title">
+        <div class="title rv">
+          <h2 id="apps-title">All apps I have worked on</h2>
+          <p>Underlined names open the store. On a computer, point at a row to see the app.</p>
+        </div>
+        <ul class="index">
+          {apps.map(([name, what, stack, url, pic]) => (
+            <li class="rv" data-pic={pic ? src(pic) : ''}>
+              <h3>{url ? <a href={url}>{name}</a> : name}</h3>
+              <p>{what}</p>
+              <span>{stack}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="wrap block about" id="about" aria-labelledby="about-title">
+        <div class="rv">
+          <h2 id="about-title">{about.question}</h2>
+          <p>{about.answer}</p>
+        </div>
+        <dl class="rv" style="--d:120ms">
+          {about.facts.map(([k, v]) => (
+            <div><dt>{k}</dt><dd>{v}</dd></div>
+          ))}
+        </dl>
+      </section>
+
+      <section class="wrap block" id="experience" aria-labelledby="experience-title">
+        <div class="title rv">
+          <h2 id="experience-title">Work experience</h2>
+          <p>Software Engineer, Flutter, at three companies since January 2022.</p>
+        </div>
+        <ol class="line">
+          {jobs.map((j) => (
+            <li class="rv">
+              <p class="when">{j.when}</p>
+              <h3>{j.company}</h3>
+              <ul>{j.points.map((p) => <li>{p}</li>)}</ul>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="wrap block" id="skills" aria-labelledby="skills-title">
+        <div class="title rv"><h2 id="skills-title">Skills and tools</h2></div>
+        <dl class="skills">
+          {skills.map(([k, v]) => (
+            <div class="rv"><dt>{k}</dt><dd>{v}</dd></div>
+          ))}
+        </dl>
+      </section>
+
+      <section class="wrap block" aria-labelledby="how-title">
+        <div class="title rv"><h2 id="how-title">How I work</h2></div>
+        <ol class="how">
+          {how.map((h, i) => (
+            <li class="rv" style={`--d:${i * 90}ms`}><i aria-hidden="true">{i + 1}</i><h3>{h.title}</h3><p>{h.text}</p></li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="wrap block" id="questions" aria-labelledby="questions-title">
+        <div class="title rv"><h2 id="questions-title">Frequently asked questions</h2></div>
+        <div class="faq">
+          {faq.map((f) => (
+            <details class="rv">
+              <summary><h3>{f.question}</h3><i aria-hidden="true"></i></summary>
+              <p>{f.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="wrap block" id="own" aria-labelledby="own-title">
+        <div class="title rv">
+          <h2 id="own-title">My own apps on Google Play</h2>
+          <p>I designed, built and published these two myself.</p>
+        </div>
+        <div class="own">
+          <article class="rv">
+            <h3>Logic Daily</h3>
+            <p>An offline puzzle game with Sudoku, no-guess Minesweeper and Connect, and a new puzzle every day.</p>
+            <div class="links"><a href={ownApps.logic}>Google Play<span class="sr"> page of Logic Daily</span></a></div>
+            <div class="pic"><img src={src('apps/own/logicdaily.jpg')} alt="Logic Daily puzzle game on two phones" loading="lazy" /></div>
+          </article>
+          <article class="rv" style="--d:120ms">
+            <h3>KiddoCanvas</h3>
+            <p>A calm colouring app for small children, with no ads and no tracking.</p>
+            <div class="links"><a href={ownApps.kiddo}>Google Play<span class="sr"> page of KiddoCanvas</span></a></div>
+            <div class="pic trio">
+              {ownApps.kiddoShots.map((s, i) => <img src={src(s)} alt={`KiddoCanvas colouring app, screen ${i + 1}`} loading="lazy" />)}
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="wrap rv">
+        <h2>Have an app in mind?</h2>
+        <p>{profile.workModes}</p>
+        <a class="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+        <div class="links">
+          <a href={profile.links.whatsapp}>WhatsApp {profile.phone}</a>
+          <a href={profile.links.linkedin}>LinkedIn</a>
+          <a href={profile.links.github}>GitHub</a>
+          <a href={`${base}${profile.resumeFile}`}>Résumé</a>
+        </div>
+        <p class="copy">© {new Date().getFullYear()} {profile.name}</p>
+      </div>
+    </footer>
+
+    <script>
+      import '@/scripts/home';
+    </script>
+  </body>
+</html>

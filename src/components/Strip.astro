@@ -1,0 +1,27 @@
+---
+// A row of app screens. It drifts by itself and can also be scrolled, dragged or stepped with the arrows.
+interface Props {
+  items: [string, string][];
+  reverse?: boolean;
+  lazy?: boolean;
+}
+const { items, reverse = false, lazy = false } = Astro.props;
+const src = (p: string) => (p.startsWith('http') ? p : `${import.meta.env.BASE_URL}${p}`);
+// Three copies so it can loop in both directions. Only the middle one is read out.
+const copies = [0, 1, 2].flatMap((copy) => items.map(([name, image]) => ({ name, image, hidden: copy !== 1 })));
+---
+
+<div class="strip" data-reverse={reverse ? 'true' : undefined}>
+  <div class="drift" tabindex="0" role="group" aria-label="App screens, scroll sideways">
+    <div class="track">
+      {copies.map((s) => (
+        <figure aria-hidden={s.hidden ? 'true' : undefined}>
+          <div class="ph"><img src={src(s.image)} alt={s.hidden ? '' : `${s.name} mobile app screen`} width="520" height="1100" loading={lazy ? 'lazy' : undefined} draggable="false" /></div>
+          <figcaption>{s.name}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+  <button type="button" class="step prev" aria-label="Scroll app screens left">←</button>
+  <button type="button" class="step next" aria-label="Scroll app screens right">→</button>
+</div>

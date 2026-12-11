@@ -1,5 +1,6 @@
 ---
 import { profile, faq } from '@/data/profile';
+import { about, apps } from '@/data/portfolio';
 
 interface Props {
   title?: string;
@@ -39,8 +40,7 @@ const structuredData = {
       '@id': personId,
       name: profile.name,
       jobTitle: profile.role,
-      description:
-        'Senior Flutter developer in Lahore, Pakistan with 4.5+ years of experience building Android and iOS apps. Works remotely worldwide and onsite in Pakistan, the UAE, and Saudi Arabia.',
+      description: about.answer,
       url: siteURL,
       ...(photoURL ? { image: photoURL } : {}),
       email: `mailto:${profile.email}`,
@@ -54,8 +54,8 @@ const structuredData = {
       alumniOf: { '@type': 'CollegeOrUniversity', name: 'The University of Haripur' },
       hasOccupation: {
         '@type': 'Occupation',
-        name: 'Flutter Developer',
-        skills: 'Flutter, Dart, BLoC, Provider, Riverpod, Firebase, REST APIs, Clean Architecture',
+        name: 'Software Developer',
+        skills: 'Flutter, Dart, Laravel, FastAPI, PostgreSQL, MySQL, REST APIs, Firebase, Clean Architecture',
       },
       sameAs: [profile.links.linkedin, profile.links.github],
       knowsAbout: [
@@ -63,6 +63,12 @@ const structuredData = {
         'Dart',
         'Android app development',
         'iOS app development',
+        'Full stack development',
+        'Laravel',
+        'FastAPI',
+        'PostgreSQL',
+        'MySQL',
+        'Arabic and right-to-left apps',
         'Clean Architecture',
         'BLoC',
         'Provider',
@@ -72,7 +78,6 @@ const structuredData = {
         'Offline-first apps',
         'Real-time messaging',
         'CRM apps',
-        'AI-assisted development',
       ],
     },
     {
@@ -96,10 +101,27 @@ const structuredData = {
     {
       '@type': 'FAQPage',
       '@id': `${siteURL}#faq`,
-      mainEntity: faq.map((item) => ({
+      // The "Who is" block and the FAQ are both visible on the page.
+      mainEntity: [about, ...faq].map((item) => ({
         '@type': 'Question',
         name: item.question,
         acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      })),
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${siteURL}#apps`,
+      name: `Apps ${profile.name} has worked on`,
+      itemListElement: apps.map(([name, what, , url], index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        item: {
+          '@type': 'CreativeWork',
+          name,
+          description: what,
+          ...(url ? { url } : {}),
+          contributor: { '@id': personId },
+        },
       })),
     },
   ],
@@ -110,7 +132,7 @@ const structuredData = {
 <meta name="description" content={description} />
 <link rel="canonical" href={canonicalURL} />
 
-<meta name="theme-color" content="#0a0b0d" />
+<meta name="theme-color" content="#0f1012" />
 <meta name="robots" content={robots} />
 <meta name="author" content={profile.name} />
 
@@ -136,6 +158,7 @@ const structuredData = {
 <meta name="twitter:image:alt" content={ogImageAlt} />
 
 <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+<link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
 <link rel="sitemap" type="application/xml" href={`${base}sitemap.xml`} />
 <link rel="me" href={profile.links.linkedin} />
 <link rel="me" href={profile.links.github} />

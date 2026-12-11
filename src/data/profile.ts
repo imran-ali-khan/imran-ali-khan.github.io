@@ -7,7 +7,7 @@
 
 export const profile = {
   name: 'Imran Ali Khan',
-  role: 'Senior Flutter Developer',
+  role: 'Flutter & Full Stack Developer',
   location: 'Lahore, Pakistan',
   email: 'imranalikhan878@gmail.com',
   phone: '+92 333 9837704',
@@ -22,7 +22,7 @@ export const profile = {
   },
 
   // Short positioning line used in <title> tags, meta description, hero eyebrow.
-  tagline: 'Senior Flutter Developer who ships production apps real businesses depend on',
+  tagline: 'Flutter and full stack developer building iOS and Android apps with Laravel and FastAPI backends',
 
   // Hero headline, kept factual, no invented claims.
   heroHeadline: "I build Flutter apps that ship on time and hold up long after launch.",
@@ -123,33 +123,32 @@ export const quickFacts = [
 // The same text feeds the visible FAQ section and the FAQ search data.
 export const faq = [
   {
-    question: 'Who is Imran Ali Khan?',
+    question: 'Is Imran Ali Khan a full stack developer?',
     answer:
-      'Imran Ali Khan is a senior Flutter developer from Lahore, Pakistan. He has 4.5+ years of experience building Android and iOS apps, including real estate CRMs, delivery apps, a sports academy app, and a SaaS app built from zero.',
+      'Yes. Besides Flutter apps, Imran builds REST APIs in Laravel and FastAPI on MySQL and PostgreSQL, plus admin panels and vendor portals. Examples are Atta, a gifts marketplace, and Rabt, a shared expenses app.',
   },
   {
-    question: 'Is Imran available to hire?',
+    question: 'Which apps has Imran Ali Khan built?',
     answer:
-      'Yes. Imran can start right away. He works remotely for clients worldwide, and he is also open to onsite work in Lahore, Islamabad, the UAE, and Saudi Arabia.',
+      'Imran has worked on 25+ apps, including TRPL Arena, Rabt, Bodinar, DeliveriX, AMR, Alshiraa, Disciplan, CarHelp and several real estate CRM apps for Dubai. He has shipped 17+ apps to Google Play and the App Store.',
   },
   {
-    question: 'What kind of apps does Imran build?',
+    question: 'Can I hire Imran for a Flutter app project?',
     answer:
-      'He builds mobile apps with Flutter and Dart for Android and iOS. His work includes CRM apps, delivery and driver apps, a sports and gaming academy app, and a SaaS product. He has shipped 17+ apps to the Play Store and App Store.',
+      'Yes. Imran is available immediately. He works remotely from Lahore for clients worldwide and is open to onsite work in Pakistan, the UAE and Saudi Arabia. Email imranalikhan878@gmail.com or message +92 333 9837704 on WhatsApp.',
   },
   {
-    question: 'Which tools does Imran use?',
+    question: 'Can Imran take over an existing app?',
     answer:
-      'He uses Flutter, Dart, BLoC, Provider, Riverpod, Firebase, REST APIs, and Google Maps. For releases he uses the Play Store, TestFlight, and Shorebird for fast updates.',
+      'Yes. He has upgraded Flutter versions, redesigned live apps and fixed release problems on apps that other developers started.',
   },
   {
-    question: 'How does Imran use AI in his work?',
-    answer:
-      'He uses AI tools like Claude Code and Cursor, with careful prompts, for the routine parts of coding. He plans the design himself, reads every line the AI writes, and tests on real devices before anything ships.',
+    question: 'Does Imran build Arabic and right-to-left apps?',
+    answer: 'Yes. Several of his apps, including TRPL Arena and Bodinar, ship in both English and Arabic.',
   },
   {
-    question: 'How can I contact Imran?',
+    question: 'Does Imran publish apps to Google Play and the App Store?',
     answer:
-      'Email imranalikhan878@gmail.com, message him on WhatsApp at +92 333 9837704, or connect with him on LinkedIn.',
+      'Yes. He handles store submissions, TestFlight builds, signing, crash reporting and Shorebird updates, not only the code.',
   },
 ];

@@ -1,32 +1,37 @@
 # Imran Ali Khan
 
-> Imran Ali Khan is a senior Flutter developer in Lahore, Pakistan with 4.5+ years of experience building Android and iOS apps. He works remotely for clients worldwide and is also open to onsite work in Lahore, Islamabad, the UAE, and Saudi Arabia. He is available immediately.
+> Imran Ali Khan is a Flutter and full stack developer from Lahore, Pakistan, with 4.5+ years of experience. He builds Android and iOS apps in Flutter and backends in Laravel and FastAPI. He has shipped 17+ apps to Google Play and the App Store. He works remotely worldwide or onsite in Pakistan, the UAE and Saudi Arabia, and is available immediately.
 
 ## Key facts
 
-- Role: Senior Flutter Developer
-- Experience: 4.5+ years, three companies (BJS Soft Solutions, Senarios, ISKAAN Tech)
-- Main tools: Flutter, Dart, BLoC, Provider, Riverpod, Firebase, REST APIs, Clean Architecture
-- AI tools: Claude Code and Cursor, with careful prompts. He reviews every line and tests on real devices.
-- Apps shipped: 17+ on the Play Store and App Store
-- Education: BS (Hons.) Software Engineering, The University of Haripur, 2017 to 2021
+- Role: Flutter and full stack developer
+- Experience: 4.5+ years (BJS Soft Solutions, Senarios, ISKAAN Tech)
+- Mobile: Flutter, Dart, Riverpod, BLoC, Provider, Firebase
+- Backend: Laravel, FastAPI, REST APIs, PostgreSQL, MySQL
+- Web: Laravel Livewire admin panels and vendor portals
+- Releases: Google Play, App Store, TestFlight, Shorebird
+- Languages in apps: English and Arabic, including right-to-left layouts
+- Education: BS (Hons.) Software Engineering, The University of Haripur
+
+## Selected work
+
+- TRPL Arena (formerly RRR Arena): sports academy and tournament app; he built the belt system from app screens to API. iOS and Android.
+- Rabt: shared expenses and savings circles; he worked on the Flutter app and the FastAPI and PostgreSQL backend in a small team. iOS.
+- Atta: gifts marketplace; Flutter app, Laravel API, admin panel and vendor portal.
+- Alshiraa: shipment tracking for Iraq; sign-in, onboarding and notifications. iOS and Android.
+- CarHelp: car services marketplace app. iOS and Android.
+- Hunt & Harris RE: Dubai real estate CRM app. iOS and Android.
+- Also: Bodinar, DeliveriX, AMR, Disciplan, Clinics, Tijori+, several real estate CRMs, Doted Driver, AllOut.
+- Stovoo: food delivery app with customer, rider and restaurant roles. iOS and Android.
+- ReloRadar: US real estate app with home search and tour booking.
+- At BJS Soft Solutions: moved a Windows system to Flutter on Android; e-learning and certification tracking.
+- Safety Tracker: a safety tracking app he worked on in Flutter.
+- Own apps on Google Play: Logic Daily (offline puzzles) and KiddoCanvas (colouring for children).
 
 ## Pages
 
-- [Portfolio](https://imran-ali-khan.github.io/): experience, real app screens, case studies, skills, and answers to common questions
-- [Resume (PDF)](https://imran-ali-khan.github.io/imran-ali-khan-flutter-developer.pdf): full work history
-
-## Work he has done
-
-- RRR Arena: sports and gaming academy app with academies, tournaments, articles, videos, and a store
-- Hunt & Harris RE: Dubai real estate CRM with property management and permission-based modules
-- Stovoo: food delivery app with customer, rider, and restaurant roles in one codebase
-- DeliveriX: two delivery apps, one for customers and one for drivers, with live driver tracking
-- Bodinar: a family shopping app in Arabic and English, with checkout and an address form for Iraq
-- KiddoCanvas: a coloring app for kids with no ads and no tracking, built as a solo project
-- ISKAAN Tech: a SaaS product built from zero, plus upgrades to several live real estate CRM apps
-- Senarios: offline-first storage, server sync, and real-time messaging
-- BJS Soft Solutions: moved Windows products to Flutter, with hardware control through platform channels
+- [Portfolio](https://imran-ali-khan.github.io/): apps with screenshots and store links, experience, skills and common questions
+- [Resume (PDF)](https://imran-ali-khan.github.io/imran-ali-khan-flutter-developer.pdf): work history
 
 ## Contact
 
